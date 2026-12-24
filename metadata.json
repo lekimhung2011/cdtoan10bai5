@@ -1,0 +1,8 @@
+{
+  "name": "Trợ lý học tập Toán 10 - Bài 5: Elip",
+  "description": "Web app học tập tương tác Toán 10 (KNTT) - Chuyên đề 3, Bài 5: Elip. Hỗ trợ song ngữ Việt–Anh, hình vẽ SVG tương tác, KaTeX, luyện tập phân hóa NB/TH/VD, công thức và thẻ thuật ngữ có phát âm.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

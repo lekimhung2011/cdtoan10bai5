@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-ipa: "Charis SIL", "Noto Sans", "Doulos SIL", "Lucida Sans Unicode", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  background-color: #f6f8fb;
+  color: #0f172a;
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* IPA typography — generous line-height, wrapping enabled, never clip diacritics */
+.ipa-text {
+  font-family: "Charis SIL", "Noto Sans", "Doulos SIL", "Lucida Sans Unicode", sans-serif;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* KaTeX rules: keep short inline formulas inline with normal flow; allow horizontal scroll only for display blocks */
+.katex {
+  font-size: 1.02em;
+  line-height: 1.25;
+}
+
+.katex-display-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.katex-display-wrap .katex-display {
+  margin: 0.25rem 0;
+}
+
+/* Smooth range input styling for touch devices */
+input[type="range"].ellipse-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #cbd5e1;
+  outline: none;
+  touch-action: pan-x;
+}
+
+input[type="range"].ellipse-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #0369a1;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+}
+
+input[type="range"].ellipse-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #0369a1;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.28);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

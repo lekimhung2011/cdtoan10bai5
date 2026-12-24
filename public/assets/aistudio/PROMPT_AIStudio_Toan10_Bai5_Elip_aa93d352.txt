@@ -1,0 +1,41 @@
+Hãy dựng web app "Trợ lý học tập Toán 10 - Chuyên đề 3, Bài 5: Elip" (React + TypeScript + Tailwind + KaTeX), ưu tiên điện thoại, cho học sinh nhiều trình độ.
+
+DỮ LIỆU
+- Tôi đính kèm file lessonData_Toan10_Bai5_Elip.txt. Chép NGUYÊN VĂN toàn bộ nội dung vào src/data/lessonData.ts.
+- Không tự sinh, sửa, rút gọn hay bổ sung câu hỏi, đáp án, lời giải. App chỉ đọc từ file này (meta, textbook, formulas, glossary, mcq, trueFalse, shortAnswer). Không cần gọi AI khi chạy.
+
+CÁC TAB
+1. SGK tương tác: đi theo textbook (mục, khối, số trang). Mỗi loại khối một màu. Nút "Gợi ý" và "Xem lời giải" (mặc định ẩn). Đánh dấu "Đã hiểu" và thanh tiến độ.
+2. Hình vẽ tương tác (SVG tự vẽ, đặt trong khối có trường figure và trong một mục "Khám phá"):
+   - Thanh trượt a, b (luôn a > b > 0): vẽ elip, đỉnh, hai tiêu điểm, hình chữ nhật cơ sở, đường chuẩn; hiện c, e, b/a.
+   - Kéo điểm M trên elip: hiện MF1, MF2, tổng MF1+MF2 = 2a, tỉ số MF1/d(M,Δ1) = e.
+   - rectangle, ratios (b/a = 1/4, 1/2, 4/5), eccentricity (e = 0,1; 0,5; 0,68; 0,86), directrix: dùng elip trên với thông số tương ứng.
+   - compression: đường tròn x²+y²=4, thanh trượt k, điểm M, H, N.
+   - auxiliary: elip và đường tròn phụ bán kính b.
+   - whisper: vòm nửa elip a=10, b=6, tiêu điểm cao 1,6 m; nút phát âm thanh chạy hoạt hình phản xạ sang tiêu điểm kia.
+   - solar, kepler: quỹ đạo elip với Mặt Trời ở một tiêu điểm; hành tinh quét diện tích.
+   Hình co giãn theo màn hình, nhãn không đè nhau.
+3. Luyện tập, lọc theo mức NB (nhận biết), TH (thông hiểu), VD (vận dụng):
+   - Trắc nghiệm ABCD: answer là chỉ số đáp án đúng (0-3). Chấm ngay, hiện explain.
+   - Đúng/Sai: mỗi câu 4 ý, chấm từng ý, hiện explain từng ý.
+   - Trả lời ngắn: chấp nhận dấu phẩy hoặc dấu chấm thập phân, nhận cả phân số (vd 31/5); sai số cho phép 0,00005.
+   Có điểm số, nút "Làm lại" và "Ôn câu sai". Lưu tiến độ bằng localStorage (bọc try/catch).
+4. Công thức: bảng tổng hợp từ formulas, hiển thị dạng danh sách thẻ trên điện thoại.
+5. Thuật ngữ: từ glossary.
+
+SONG NGỮ
+- MỘT nút chuyển Tiếng Việt / English cho toàn bộ app; chữ dạng {vi, en} lấy theo ngôn ngữ đang chọn, nhãn giao diện cũng đổi.
+- Số thập phân trong công thức: chế độ Việt đổi {.} thành {,}; chế độ English đổi {,} thành {.}.
+
+CHẾ ĐỘ ENGLISH
+- Thuật ngữ hiển thị dạng THẺ 6 trường (term, IPA, part of speech, Vietnamese meaning, definition, example). Không dùng bảng.
+- Mỗi thẻ có nút Nghe (speechSynthesis, en-GB) và nút Đọc (SpeechRecognition): so với từ cần đọc, báo đúng/chưa đúng và hiện chữ máy nghe được. Trình duyệt không hỗ trợ hoặc không cấp micro thì báo rõ.
+- Khi đọc từ, bỏ phần trong ngoặc "(plural: ...)".
+- Nút Nghe cho đề bài và lời giải: chuyển LaTeX thành lời tiếng Anh trước khi đọc (x^2 = "x squared", \dfrac{a}{b} = "a over b", \sqrt = "square root of", \pm = "plus or minus", F_1 = "F one").
+- Phông IPA: "Charis SIL", "Noto Sans", "Doulos SIL", "Lucida Sans Unicode", sans-serif; tải Noto Sans từ Google Fonts; line-height đủ lớn, cho phép xuống dòng, không cắt dấu.
+
+KATEX
+- Chuỗi có $...$: tách và render phần toán bằng KaTeX. Trường tex trong formulas là LaTeX thuần (không có $).
+- Công thức ngắn trong dòng: KHÔNG bọc overflow-x hay align-middle. Chỉ công thức khối dài mới được cuộn ngang.
+- Tự đổi \lim_{...} thành \lim\limits_{...}.
+- Không để trang cuộn ngang trên màn hình 360px.
